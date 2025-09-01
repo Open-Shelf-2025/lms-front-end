@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open Shelf - Auth</title>
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+    body {
+      display: flex; justify-content: center; align-items: center;
+      height: 100vh; background: #111;
+    }
+    .container {
+      display: flex; width: 90%; max-width: 1000px; height: 600px;
+      overflow: hidden; border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+    .form-section {
+      flex: 1; background: #fff; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; padding: 40px;
+      transition: all 0.5s ease; display: none;
+    }
+    .form-section h2 { margin: 20px 0 10px; }
+    .form-section p { margin-bottom: 20px; color: #555; }
+    .form-section input, .form-section select {
+      width: 80%; padding: 12px; margin: 10px 0;
+      border: 1px solid #ccc; border-radius: 8px;
+    }
+    .forgot {
+      display: block; margin: 5px 0 15px;
+      font-size: 0.9em; color: #000; text-decoration: none;
+    }
+    .btn {
+      background: #000; color: #fff;
+      padding: 12px 30px; border: none; border-radius: 20px; cursor: pointer;
+    }
+    .btn:hover { opacity: 0.9; }
+    .info-section {
+      flex: 1; background: #000; color: #fff;
+      display: flex; flex-direction: column; justify-content: center;
+      align-items: center; padding: 40px; transition: all 0.5s ease;
+    }
+    .info-section h1 { font-size: 2rem; margin: 20px 0; }
+    .info-section span { display: block; font-size: 1rem; font-weight: lighter; }
+    .btn-outline {
+      background: transparent; border: 2px solid #fff;
+      color: #fff; padding: 12px 30px; border-radius: 20px; cursor: pointer;
+    }
+    .btn-outline:hover { background: #fff; color: #000; }
+    .logo { font-size: 40px; }
+    .logo-large { font-size: 60px; }
+    .form-section.login { display: flex; border-radius: 0 80px 80px 0; }
+    .form-section.signup { border-radius: 80px 0 0 80px; }
+    .container.signup-mode { flex-direction: row-reverse; }
+  </style>
+</head>
+<body>
+  <div class="container" id="auth-container">
+
+    <!-- Login Form -->
+    <div class="form-section login" id="loginForm">
+      <div class="logo">📚</div>
+      <h2>Welcome Back !!</h2>
+      <p>Please enter your credentials to log in</p>
+      <form id="loginFormElement">
+        <input type="text" placeholder="Username" required>
+        <input type="password" placeholder="Password" required>
+        <select id="loginRole" required>
+          <option value="" disabled selected>Select Role</option>
+          <option value="student">Student</option>
+          <option value="teacher">Teacher</option>
+        </select>
+        <a href="#" class="forgot">Forgot password?</a>
+        <button type="submit" class="btn">SIGN IN</button>
+      </form>
+    </div>
+
+    <!-- Signup Form -->
+    <div class="form-section signup" id="signupForm">
+      <div class="logo">📚</div>
+      <h2>Create Account</h2>
+      <p>Please fill in your details to sign up</p>
+      <form id="signupFormElement">
+        <input type="text" placeholder="Username" required>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <select id="signupRole" required>
+          <option value="" disabled selected>Select Role</option>
+          <option value="student">Student</option>
+          <option value="teacher">Teacher</option>
+        </select>
+        <button type="submit" class="btn">SIGN UP</button>
+      </form>
+    </div>
+
+    <!-- Info Section -->
+    <div class="info-section" id="infoBox">
+      <div class="logo-large">📚</div>
+      <h1>Open Shelf <span>Learning Platform</span></h1>
+      <p id="infoText">New to our platform? Sign Up now.</p>
+      <button class="btn-outline" id="toggleBtn">SIGN UP</button>
+    </div>
+  </div>
+
+  <script>
+    const container = document.getElementById('auth-container');
+    const loginForm = document.getElementById('loginForm');
+    const signupForm = document.getElementById('signupForm');
+    const toggleBtn = document.getElementById('toggleBtn');
+    const infoText = document.getElementById('infoText');
+
+    // toggle between login & signup
+    toggleBtn.addEventListener('click', () => {
+      container.classList.toggle('signup-mode');
+      if (container.classList.contains('signup-mode')) {
+        loginForm.style.display = 'none';
+        signupForm.style.display = 'flex';
+        toggleBtn.textContent = "SIGN IN";
+        infoText.textContent = "Already have an account? Login now.";
+      } else {
+        signupForm.style.display = 'none';
+        loginForm.style.display = 'flex';
+        toggleBtn.textContent = "SIGN UP";
+        infoText.textContent = "New to our platform? Sign Up now.";
+      }
+    });
+
+    // handle login redirect
+    document.getElementById("loginFormElement").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const role = document.getElementById("loginRole").value;
+      if (role === "teacher") {
+        window.location.href = "teacher_dashboard.html";
+      } else {
+        window.location.href = "student_dashboard.html";
+      }
+    });
+
+    // handle signup redirect
+    document.getElementById("signupFormElement").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const role = document.getElementById("signupRole").value;
+      if (role === "teacher") {
+        window.location.href = "teacher_dashboard.html";
+      } else {
+        window.location.href = "student_dashboard.html";
+      }
+    });
+  </script>
+</body>
+</html>

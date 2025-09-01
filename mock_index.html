@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Offline LMS - Digital Library Mock</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+    body {
+        font-family: 'Open Sans', sans-serif;
+        margin: 0;
+        background: #fff; /* changed to white for consistency */
+        color: #111; /* dark text for contrast */
+    }
+
+    header {
+        background: #000; /* black header */
+        color: #fff;
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        position: relative;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #fff;
+    }
+
+    nav {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    nav a {
+        text-decoration: none;
+        color: #fff;
+        font-weight: 600;
+        transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+        color: #bbb;
+    }
+
+    .dropdown {
+        position: relative;
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        top: 40px;
+        left: 0;
+        background: #fff;
+        min-width: 160px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        z-index: 1;
+    }
+
+    .dropdown-content a {
+        display: block;
+        padding: 0.5rem 1rem;
+        color: #111;
+    }
+
+    .dropdown:hover .dropdown-content {
+        display: block;
+    }
+
+    .search-box input {
+        padding: 0.4rem 0.6rem;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        outline: none;
+    }
+
+    .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 4px;
+    }
+
+    .hamburger div {
+        width: 25px;
+        height: 3px;
+        background: #fff;
+    }
+
+    @media (max-width:768px){
+        nav {display:none;flex-direction:column;background:#000;position:absolute;top:60px;left:0;width:100%;border-top:1px solid #222;padding:1rem;}
+        nav.show {display:flex;}
+        .hamburger {display:flex;}
+        .dropdown-content {position:static;box-shadow:none;}
+    }
+
+    .hero {
+        text-align: center;
+        padding: 3rem 1rem;
+        background-color: #f9f9f9;
+        color: #111;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .topics, .featured {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        padding: 2rem;
+    }
+
+    .section-title {
+        text-align: center;
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-top: 1rem;
+        color: #111;
+    }
+
+    .card {
+        background: #f4f4f4; /* subtle gray background */
+        width: 200px;
+        text-align: center;
+        padding: 1rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        cursor: pointer;
+        transition: all 0.2s ease;
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    .card img {
+        width: 100px;
+        height: 100px;
+        object-fit: contain;
+        margin-bottom: 0.5rem;
+    }
+
+    footer {
+        background: #000;
+        color: #fff;
+        padding: 2rem;
+        text-align: center;
+    }
+
+    footer .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 1rem;
+    }
+
+    footer .footer-links a {
+        color: #fff;
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+
+    footer .footer-links a:hover {
+        color: #bbb;
+    }
+
+    footer .contact-info {
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    .back-to-top {
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        background: #333;
+        color: white;
+        border-radius: 4px;
+        text-decoration: none;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">Digital Library</div>
+    <div class="hamburger" onclick="toggleMenu()">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+    <nav id="navbar">
+        <a id="homeLink" href="#">Home</a>
+
+        <div class="dropdown">
+            <a href="#">Topics ▾</a>
+            <div class="dropdown-content">
+                <a href="math.html">Math</a>
+                <a href="library-books.html">Library Books</a>
+                <a href="animals.html">Animals</a>
+                <a href="planet.html">Our Planet</a>
+            </div>
+        </div>
+        <a href="#">About</a>
+        <div class="search-box">
+            <input type="text" id="search" placeholder="Search...">
+        </div>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Explore Free Learning Resources</h1>
+    <p>Available offline, neatly organized</p>
+</section>
+
+<h2 class="section-title">Topics</h2>
+<section class="topics">
+    <a class="card" href="math.html"><img src="math.svg" alt="Math"><h3>Math</h3></a>
+    <a class="card" href="library-books.html"><img src="library-books.svg" alt="Library Books"><h3>Library Books</h3></a>
+</section>
+
+<h2 class="section-title">Featured Resources</h2>
+<section class="featured">
+    <a class="card" href="book1.html"><img src="book1.webp"><h3>Adventures in Space</h3></a>
+    <a class="card" href="book2.html"><img src="book2.webp"><h3>Animal Kingdom</h3></a>
+    <a class="card" href="book3.html"><img src="book3.webp"><h3>Math Puzzles</h3></a>
+</section>
+
+<footer>
+    <div class="footer-links">
+        <a id="homeLink" href="#">Home</a>
+        <a href="#">Topics</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+    </div>
+    <div class="contact-info">
+        Email: ssc@digitallibrary.local | Phone: +251 000 000 000 
+    </div>
+    <a class="back-to-top" onclick="scrollToTop()">⬆ Back to Top</a>
+</footer>
+
+
+<script>
+    // Toggle mobile menu
+    function toggleMenu() {
+        document.getElementById('navbar').classList.toggle('show');
+    }
+
+    // Scroll to top
+    function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- Set Home link dynamically ---
+    (function() {
+        const homeLink = document.getElementById('homeLink');
+        const currentRole = localStorage.getItem('userRole'); // read role once
+        if (currentRole === 'teacher') {
+            homeLink.href = 'teacher_dashboard.html';
+        } else if (currentRole === 'student') {
+            homeLink.href = 'student_dashboard.html';
+        } else {
+            homeLink.href = 'index.html'; // fallback
+        }
+
+        // Optional: also update footer home links if any
+        document.querySelectorAll('footer a[href="dashboard.html"]').forEach(link => {
+            link.href = currentRole === 'teacher' ? 'teacher_dashboard.html' : 'student_dashboard.html';
+        });
+    })();
+
+    // --- Search functionality ---
+    const searchInput = document.getElementById('search');
+    const cards = document.querySelectorAll('.topics .card, .featured .card');
+    searchInput.addEventListener('input', function() {
+        const term = this.value.toLowerCase();
+        cards.forEach(card => {
+            card.style.display = card.innerText.toLowerCase().includes(term) ? '' : 'none';
+        });
+    });
+</script>
+</body>
+</html>
